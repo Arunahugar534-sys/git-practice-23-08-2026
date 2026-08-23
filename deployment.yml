@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-nginx
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-nginx
+  template:
+    metadata:
+      labels:
+        app: devops-nginx
+    spec:
+      containers:
+        - name: nginx
+          image: 210126447401.dkr.ecr.us-east-1.amazonaws.com/my-web@sha256:01f49b3d7a497c09848ea43c04c26a7e201294d0f396c3e462aee6e48a601a63
+          ports:
+            - containerPort: 80
